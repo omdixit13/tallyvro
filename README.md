@@ -4,7 +4,7 @@
 
 TALLYVRO reconciles orders, payment provider balance events, and bank credits. A reviewer can inspect an unexplained difference, open the underlying CSV rows, record a decision, and export a reproducible evidence bundle. The bundled merchant uses synthetic INR data.
 
-## Interactive sample
+## [Open the interactive sample](https://tallyvro.vercel.app)
 
 Choose S104 and select Fees. The payment records total ₹93,000 after refunds and fees. The bank shows ₹92,500. Switch to After adjustment to see how A001 changes the expected amount while the deposit stays fixed. S106 has no linked deposit, so its bank amount remains unknown.
 

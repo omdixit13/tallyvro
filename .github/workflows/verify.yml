@@ -1,10 +1,10 @@
 name: Verify TALLYVRO
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     defaults:
       run:
@@ -19,8 +19,27 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run showcase
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --config showcase.config.ts
+      - run: npx playwright test --config showcase.config.ts --workers=1
+        env:
+          CHROME_CHANNEL: chrome
+  published:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Check published sample
+        run: npx playwright test --config showcase.config.ts --workers=1
+        env:
+          CHROME_CHANNEL: chrome
+          PUBLIC_URL: https://tallyvro.vercel.app
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 12
