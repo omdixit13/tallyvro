@@ -1,0 +1,2 @@
+merchant_ref,event_id,event_type,payment_id,order_id,related_event_id,payout_id,occurred_at,amount_minor,currency
+DEMO,A001,ADJUSTMENT,,,C001,S104,2026-11-07T09:00:00+05:30,-50000,INR

@@ -1,0 +1,54 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_USER: tallyvro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tallyvro-local-db}
+      POSTGRES_DB: tallyvro
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tallyvro -d tallyvro"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    environment: &backend_env
+      DATABASE_URL: postgresql+psycopg://tallyvro:${POSTGRES_PASSWORD:-tallyvro-local-db}@db:5432/tallyvro
+      TALLYVRO_DEMO_PASSWORD: ${TALLYVRO_DEMO_PASSWORD:-tallyvro-demo-local}
+      TALLYVRO_DATA_DIR: /data
+      TALLYVRO_SECURE_COOKIES: ${TALLYVRO_SECURE_COOKIES:-0}
+      TALLYVRO_ORIGINS: ${TALLYVRO_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_ALLOW_USER_DOCUMENTS: ${OPENAI_ALLOW_USER_DOCUMENTS:-0}
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [uploads:/data]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *backend_env
+    volumes: [uploads:/data]
+    depends_on:
+      api:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres:
+  uploads:

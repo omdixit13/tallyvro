@@ -1,0 +1,51 @@
+name: Verify TALLYVRO
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run showcase
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config showcase.config.ts
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg17
+        env:
+          POSTGRES_USER: tallyvro
+          POSTGRES_DB: tests
+          POSTGRES_PASSWORD: ephemeral_ci_only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U tallyvro -d tests" --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+psycopg://tallyvro:ephemeral_ci_only@127.0.0.1:5432/tests
+      TALLYVRO_INTEGRATION: '1'
+      TALLYVRO_DATA_DIR: /tmp/tallyvro-tests
+      TALLYVRO_DEMO_PASSWORD: ephemeral_ci_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.lock
+      - run: alembic upgrade head
+      - run: python -m pytest -q

@@ -1,0 +1,264 @@
+{
+  "dataset_source": "TEST_MODE",
+  "seed": 104,
+  "base_csv_rows": {
+    "orders": 9993,
+    "events": 10000,
+    "bank": 9993
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 12
+  },
+  "verified": {
+    "renamed_retry": true,
+    "s104_base_minor": 50000,
+    "s104_adjusted_minor": 0,
+    "history": true,
+    "lexical_citation": true
+  },
+  "job_timings": {
+    "orders.csv": {
+      "rows": 9993,
+      "seconds": 1.6404,
+      "rows_per_second": 6091.8
+    },
+    "events.csv": {
+      "rows": 10000,
+      "seconds": 2.9269,
+      "rows_per_second": 3416.5
+    },
+    "bank.csv": {
+      "rows": 9993,
+      "seconds": 3.0119,
+      "rows_per_second": 3317.8
+    },
+    "Base": {
+      "reconcile_seconds": 62.0059
+    },
+    "events-next.csv": {
+      "rows": 1,
+      "seconds": 0.5885,
+      "rows_per_second": 1.7
+    },
+    "With adjustment": {
+      "reconcile_seconds": 57.3903
+    }
+  },
+  "http_latency": {
+    "conditions": "One warm-up, sequential requests, new HTTP connection per request, same API and database",
+    "overview": {
+      "samples": 30,
+      "median_ms": 32.22,
+      "p95_ms": 47.857,
+      "max_ms": 48.64
+    },
+    "payout_evidence": {
+      "samples": 30,
+      "median_ms": 29.542,
+      "p95_ms": 38.326,
+      "max_ms": 42.961
+    },
+    "document_lexical_search": {
+      "samples": 30,
+      "median_ms": 25.839,
+      "p95_ms": 34.435,
+      "max_ms": 34.77
+    }
+  },
+  "postgres": {
+    "index_scan_disabled": {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 857.78,
+        "Total Cost": 857.84,
+        "Plan Rows": 25,
+        "Plan Width": 18,
+        "Actual Startup Time": 3.142,
+        "Actual Total Time": 3.145,
+        "Actual Rows": 25.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 426,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 857.78,
+            "Total Cost": 882.75,
+            "Plan Rows": 9988,
+            "Plan Width": 18,
+            "Actual Startup Time": 3.14,
+            "Actual Total Time": 3.142,
+            "Actual Rows": 25.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Sort Key": [
+              "payout_id"
+            ],
+            "Sort Method": "top-N heapsort",
+            "Sort Space Used": 26,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 426,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "payouts",
+                "Alias": "payouts",
+                "Startup Cost": 0.0,
+                "Total Cost": 575.92,
+                "Plan Rows": 9988,
+                "Plan Width": 18,
+                "Actual Startup Time": 0.012,
+                "Actual Total Time": 2.193,
+                "Actual Rows": 9991.0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "((run_id = '3'::smallint) AND (status = 'INCOMPLETE_DATA'::text))",
+                "Rows Removed by Filter": 9996,
+                "Shared Hit Blocks": 426,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.116,
+      "Triggers": [],
+      "Execution Time": 3.162
+    },
+    "default_planner": {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.29,
+        "Total Cost": 4.27,
+        "Plan Rows": 25,
+        "Plan Width": 18,
+        "Actual Startup Time": 0.028,
+        "Actual Total Time": 0.042,
+        "Actual Rows": 25.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 3,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "payouts_run_id_payout_id_currency_key",
+            "Relation Name": "payouts",
+            "Alias": "payouts",
+            "Startup Cost": 0.29,
+            "Total Cost": 1590.94,
+            "Plan Rows": 9988,
+            "Plan Width": 18,
+            "Actual Startup Time": 0.026,
+            "Actual Total Time": 0.036,
+            "Actual Rows": 25.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Index Cond": "(run_id = '3'::smallint)",
+            "Rows Removed by Index Recheck": 0,
+            "Filter": "(status = 'INCOMPLETE_DATA'::text)",
+            "Rows Removed by Filter": 1,
+            "Index Searches": 1,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.173,
+      "Triggers": [],
+      "Execution Time": 0.06
+    },
+    "postgres_version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+    "database_bytes": 46880447,
+    "conditions": "Run-scoped read, same verified result, warm-up before each plan, index scan types disabled in one transaction only"
+  },
+  "client_dependencies": {
+    "fastapi": "0.121.3",
+    "sqlalchemy": "2.0.44",
+    "psycopg": "3.2.13",
+    "uvicorn": "0.38.0"
+  }
+}
